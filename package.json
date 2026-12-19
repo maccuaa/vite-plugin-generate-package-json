@@ -47,7 +47,7 @@
     "@tsconfig/node-lts": "26.0.1",
     "@types/bun": "1.4.5",
     "@types/node": "26.6.12",
-    "rolldown": "1.5.0",
+    "rolldown": "1.5.1",
     "typescript": "7.0.2",
     "vite": "8.4.4"
   }
