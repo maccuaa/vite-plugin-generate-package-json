@@ -10,7 +10,7 @@
     "node": ">=18.0.0"
   },
   "scripts": {
-    "build": "bun build --check ./src/index.ts --outdir ./dist --target node && tsc --noCheck",
+    "build": "bun build ./src/index.ts --outdir ./dist --target node --dts && rm -f dist/*.aot.ts",
     "clean": "rm -rf dist sample/build sample/dist sample/node_modules",
     "lint": "bun fmt --check && biome lint .",
     "fix": "bun fmt && biome lint --write ."
@@ -48,7 +48,6 @@
     "@types/bun": "1.5.0",
     "@types/node": "26.6.12",
     "rolldown": "1.5.1",
-    "typescript": "7.1.2",
     "vite": "8.4.4"
   }
 }

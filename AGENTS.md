@@ -91,17 +91,14 @@ export default defineConfig({
 - **Runtime**: Node.js >=18.0.0
 - **Build Tool**: Bun (version pinned in `.bun-version`)
 - **Language**: TypeScript
-- **Type Checking**: Bun (`bun check`, `bun build --check`)
+- **Type Checking**: Bun (`bun check`, and `bun build --dts` during the build)
 - **Formatting**: Bun (`bun fmt`, which also sorts imports)
 - **Linting**: Biome (lint rules only)
 - **Package Manager**: npm (peer dependency on Vite)
 
 ### Build Process
 
-The project uses a two-step build process:
-
-1. `bun build --check` type-checks the code and compiles TypeScript to JavaScript
-2. TypeScript compiler generates type definitions (`tsc --noCheck`), because Bun can't emit `.d.ts` files
+`bun build --dts` type-checks the code, compiles TypeScript to JavaScript and writes the type definitions (`dist/index.d.ts`). It also writes `dist/index.aot.ts`, which the build script deletes: Bun has no option to skip it yet ([oven-sh/bun#51167](https://github.com/oven-sh/bun/issues/51167)).
 
 ### Scripts
 
@@ -125,7 +122,6 @@ Formatter settings live in the `[fmt]` section of `bunfig.toml`. `CHANGELOG.md` 
 - `@biomejs/biome`: Linter (formatting and import sorting are handled by `bun fmt`)
 - `@tsconfig/node-lts`: TypeScript configuration for Node.js LTS
 - `@types/bun`: Type definitions for Bun (used to type-check the tests)
-- `typescript`: TypeScript compiler (used by `tsc` to emit type definitions)
 - `vite`: Vite bundler (for development)
 
 ## Testing
