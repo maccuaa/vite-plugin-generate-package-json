@@ -28,8 +28,7 @@ vite-plugin-generate-package-json/
 │   └── public/
 ├── package.json              # Project metadata and dependencies
 ├── tsconfig.json             # TypeScript configuration
-├── bunfig.toml               # Bun configuration (formatter and import sorting)
-├── biome.json                # Biome configuration (linting only)
+├── bunfig.toml               # Bun configuration (formatter, import sorting and linter)
 ├── .bun-version              # Pinned Bun version used by CI
 └── README.md                 # User-facing documentation
 ```
@@ -93,7 +92,7 @@ export default defineConfig({
 - **Language**: TypeScript
 - **Type Checking**: Bun (`bun check`, and `bun build --dts` during the build)
 - **Formatting**: Bun (`bun fmt`, which also sorts imports)
-- **Linting**: Biome (lint rules only)
+- **Linting**: Bun (`bun lint`)
 - **Package Manager**: npm (peer dependency on Vite)
 
 ### Build Process
@@ -104,12 +103,12 @@ export default defineConfig({
 
 - `bun run build`: Type-checks the code, builds the plugin and generates type definitions
 - `bun run clean`: Removes build artifacts and sample project dependencies
-- `bun run lint`: Checks formatting (`bun fmt --check`) and lints with Biome
-- `bun run fix`: Formats with `bun fmt` and applies safe Biome lint fixes
+- `bun run lint`: Checks formatting (`bun fmt --check`) and lints with `bun lint`
+- `bun run fix`: Formats with `bun fmt` and applies `bun lint`'s fixes
 
-`bun check` (type-checks `src/`) and `bun fmt` are Bun built-ins. Don't add `check` or `fmt` scripts to `package.json`: a script with the same name runs instead of the built-in.
+`bun check` (type-checks `src/`), `bun fmt` and `bun lint` are Bun built-ins. A `package.json` script with the same name runs instead of the built-in, so the `lint` script calls `bun lint --no-script`. Don't add `check` or `fmt` scripts.
 
-Formatter settings live in the `[fmt]` section of `bunfig.toml`. `CHANGELOG.md` is excluded because Release Please generates it.
+Formatter settings live in the `[fmt]` section of `bunfig.toml`. `CHANGELOG.md` is excluded because Release Please generates it. Lint rules live in `[lint.rules]`, on top of Bun's defaults.
 
 ### Dependencies
 
@@ -119,7 +118,6 @@ Formatter settings live in the `[fmt]` section of `bunfig.toml`. `CHANGELOG.md` 
 
 **Dev Dependencies:**
 
-- `@biomejs/biome`: Linter (formatting and import sorting are handled by `bun fmt`)
 - `@tsconfig/node-lts`: TypeScript configuration for Node.js LTS
 - `@types/bun`: Type definitions for Bun (used to type-check the tests)
 - `vite`: Vite bundler (for development)

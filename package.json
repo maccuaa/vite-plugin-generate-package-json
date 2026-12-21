@@ -12,8 +12,8 @@
   "scripts": {
     "build": "bun build ./src/index.ts --outdir ./dist --target node --dts && rm -f dist/*.aot.ts",
     "clean": "rm -rf dist sample/build sample/dist sample/node_modules",
-    "lint": "bun fmt --check && biome lint .",
-    "fix": "bun fmt && biome lint --write ."
+    "lint": "bun fmt --check && bun lint --no-script",
+    "fix": "bun fmt && bun lint --no-script --fix"
   },
   "repository": {
     "type": "git",
@@ -43,7 +43,6 @@
     "vite": "^4.0.0 || ^5.0.0 || ^6.0.0 || ^7.0.0 || ^8.0.0"
   },
   "devDependencies": {
-    "@biomejs/biome": "2.6.11",
     "@tsconfig/node-lts": "26.0.1",
     "@types/bun": "1.5.0",
     "@types/node": "26.6.12",
