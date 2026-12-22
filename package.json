@@ -45,7 +45,7 @@
   "devDependencies": {
     "@biomejs/biome": "2.6.11",
     "@tsconfig/node-lts": "26.0.1",
-    "@types/bun": "1.4.5",
+    "@types/bun": "1.5.0",
     "@types/node": "26.6.12",
     "rolldown": "1.5.1",
     "typescript": "7.1.2",
