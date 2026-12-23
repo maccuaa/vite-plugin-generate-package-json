@@ -12,8 +12,11 @@
   "scripts": {
     "build": "bun build ./src/index.ts --outdir ./dist --target node --dts && rm -f dist/*.aot.ts",
     "clean": "rm -rf dist sample/build sample/dist sample/node_modules",
-    "lint": "bun fmt --check && bun lint --no-script",
-    "fix": "bun fmt && bun lint --no-script --fix"
+    "lint": "bun lint --no-script",
+    "format": "bun fmt",
+    "test": "bun test --check",
+    "fix": "bun run lint --fix && bun run format",
+    "ci": "bun run build && bun run format --check && bun run lint && bun run test"
   },
   "repository": {
     "type": "git",

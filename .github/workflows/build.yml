@@ -19,7 +19,5 @@ jobs:
         with:
           bun-version-file: .bun-version
       - run: bun i --frozen-lockfile
-      - run: bun run build
-      - run: bun run lint
-      - run: bun test --check
+      - run: bun run ci
       - run: bunx publint
