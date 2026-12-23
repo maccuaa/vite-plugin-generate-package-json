@@ -103,8 +103,11 @@ export default defineConfig({
 
 - `bun run build`: Type-checks the code, builds the plugin and generates type definitions
 - `bun run clean`: Removes build artifacts and sample project dependencies
-- `bun run lint`: Checks formatting (`bun fmt --check`) and lints with `bun lint`
-- `bun run fix`: Formats with `bun fmt` and applies `bun lint`'s fixes
+- `bun run lint`: Lints with `bun lint`
+- `bun run format`: Formats with `bun fmt`; `bun run format --check` only checks
+- `bun run test`: Runs the tests
+- `bun run fix`: Applies `bun lint`'s fixes, then formats
+- `bun run ci`: Builds, checks formatting, lints and tests, as CI does
 
 `bun check` (type-checks `src/`), `bun fmt` and `bun lint` are Bun built-ins. A `package.json` script with the same name runs instead of the built-in, so the `lint` script calls `bun lint --no-script`. Don't add `check` or `fmt` scripts.
 
