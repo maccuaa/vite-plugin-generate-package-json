@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.5.0](https://github.com/maccuaa/vite-plugin-generate-package-json/compare/v1.4.0...v1.5.0) (2026-12-23)
+
+
+### Features
+
+* generate type definitions with bun build --dts ([639b7e9](https://github.com/maccuaa/vite-plugin-generate-package-json/commit/639b7e91f0d595a4de5b1eaae4e17dc4dc4139f2))
+
 ## [1.4.0](https://github.com/maccuaa/vite-plugin-generate-package-json/compare/v1.3.1...v1.4.0) (2026-04-01)
 
 
